@@ -20,14 +20,14 @@ AI와 자동화에 관한 발표·실습 자료를 모은 GitHub Pages 사이트
 
 ## 두 학습 과정
 
-공개 자료는 **10모듈, 122장**입니다. 비전문가 과정은 52장, 전문가 과정은 선택 모듈을 모두 합쳐 70장입니다. 메인에서 과정을 먼저 선택합니다. `slides.json`의 과정별 순서를 사용하며 날짜로 다시 정렬하지 않습니다.
+공개 자료는 **10모듈, 130장**입니다. 비전문가 과정은 60장, 전문가 과정은 선택 모듈을 모두 합쳐 70장입니다. 메인에서 과정을 먼저 선택합니다. `slides.json`의 과정별 순서를 사용하며 날짜로 다시 정렬하지 않습니다.
 
 - **비전문가:** N1 기초 → N2 내 자료 → N3 첫 파일 → N4 결과 검토. 기술 구현 설명은 줄이고 같은 사례의 입력·실행·결과·확인을 도식으로 따라갑니다.
 - **전문가:** E0 공통 기초 → E1 자동화에 넣는 위치 → E2 검증과 실행 경계 → **E3 SW 또는 E4 EDA 선택**. E5는 보안·인프라 담당자를 위한 운영 심화입니다. SW와 EDA를 모두 수강할 필요는 없습니다.
 
 | 모듈 | 발표 | 장수 | 경로 |
 |---|---|---:|---|
-| N1 | [LLM과 Agent 이해하기](slides/llm-agent-basics/) | 14 | 입문 필수 |
+| N1 | [LLM과 Agent 이해하기](slides/llm-agent-basics/) | 22 | 입문 필수 |
 | N2 | [내 자료로 답 만들기](slides/notebooklm-examples/) | 12 | 입문 필수 |
 | N3 | [Agent로 첫 파일 완성하기](slides/agent-tools-antigravity/) | 14 | 입문 필수 |
 | N4 | [결과를 검토하고 사용하기](slides/ai-work-review/) | 12 | 입문 필수 |
@@ -40,11 +40,11 @@ AI와 자동화에 관한 발표·실습 자료를 모은 GitHub Pages 사이트
 
 기존 URL 9개를 유지하고 E0만 추가했습니다. 이전 장 ID와 숫자 링크는 같은 발표의 관련된 새 장으로 이어집니다. 새 공유 링크는 의미가 있는 장 ID를 사용하세요. 각 장의 발표자 메모에 설명·활동·주의할 해석을 남겼고 마지막 장에서 다음 모듈과 과정 목록으로 이동합니다.
 
-N1은 같은 매출 예시로 웹 질문·Agent 질문·파일 생성 명령을 비교합니다. N2는 여행 자료 한 세트로 질문부터 근거 확인까지 진행하고, 다른 주제는 [선택 실습](slides/notebooklm-examples/practice.html)으로 제공합니다. N3와 N4는 같은 **산들 독서모임** 자료를 제작과 검토에 이어 사용합니다. [N3 준비 안내](slides/agent-tools-antigravity/preparation.html), [N4 활동지](slides/ai-work-review/practice.txt)를 함께 사용하세요.
+N1은 상점 메뉴 비유로 API·MCP를 설명하고 모델 API와 Claude Code·Codex·Google Antigravity·OpenCode의 역할을 구분합니다. [가입 없는 브라우저 실습](slides/llm-agent-basics/practice.html)에서는 카페 모형과 실제 공개 GitHub API·DeepWiki MCP 응답을 비교합니다. [카페 주문 완성 HTML](slides/llm-agent-basics/cafe-demo.html)은 파일 하나로 내려받아도 동작합니다. 원격 호출은 인터넷이 필요하며 오류를 예제 응답으로 자동 대체하지 않습니다. WebLLM은 모델 다운로드·WebGPU 조건이 있는 선택 체험입니다. 뒤쪽에는 Quandri의 「MCP is dead」와 원문의 Tool Search 후속 설명을 함께 소개합니다. 기존 매출 예시와 공유 주소는 유지합니다. N2는 여행 자료 한 세트로 질문부터 근거 확인까지 진행하고, 다른 주제는 [선택 실습](slides/notebooklm-examples/practice.html)으로 제공합니다. N3와 N4는 같은 **산들 독서모임** 자료를 제작과 검토에 이어 사용합니다. [N3 준비 안내](slides/agent-tools-antigravity/preparation.html), [N4 활동지](slides/ai-work-review/practice.txt)를 함께 사용하세요.
 
 E3·E4는 [SW 실습](slides/shared/labs/sw.html)과 [EDA 실습](slides/shared/labs/eda.html), [실습 ZIP](slides/shared/labs/course-labs.zip)을 제공합니다. Python 3.10 이상과 표준 라이브러리로 로컬 HTTP·도구 호출·근거 검증·종료 조건을 재현합니다. 기본 모델은 고정 응답의 모의 모델입니다. 실제 OpenCode 연결은 별도 선택 실습이며 모델 설정·권한·비용을 확인해야 합니다. 가상 EDA 자료는 상용 툴 실행이나 sign-off를 대신하지 않습니다.
 
-제품·API 근거는 2026-10-12 공식 문서 확인 기준이며 각 발표에서 링크합니다. 사례 수치·모의 데이터·미검증 범위를 구분하고 성능이나 안전을 무조건 보장하지 않습니다. 모든 모듈에 PDF가 있습니다. `sample`은 작성용 8장 견본이며 공개 과정 수에 포함하지 않습니다.
+N1의 API·MCP·제품 비교와 Quandri 설명은 2026-12-11에 확인한 공식 문서와 원문을 링크합니다. 기존 내용은 각 장에 표시한 확인일을 따릅니다. 이번 N1 실습에는 가입·구독·API 키가 필요하지 않으며 N2·N3의 기존 준비 조건과 구분합니다. 사례 수치·모의 데이터·미검증 범위를 구분하고 성능이나 안전을 무조건 보장하지 않습니다. 모든 모듈에 PDF가 있습니다. `sample`은 작성용 8장 견본이며 공개 과정 수에 포함하지 않습니다.
 
 ## 새 발표자료 추가
 
@@ -89,6 +89,9 @@ npm install --prefix /tmp/presentation-check playwright
 NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_theme.cjs
 NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_chalk.cjs
 NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_curriculum.cjs
+NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_api_mcp.cjs
+# 선택: 무인증 공개 서비스도 실제 호출해 확인
+LIVE_PUBLIC=1 NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_api_mcp.cjs
 ```
 
 필요하면 `CHROME_PATH`, `SITE_URL`, `ARTIFACT_DIR` 환경변수를 지정합니다. 검증은 전체 덱의 배경 밝기·본문 대비, 탐색·목차·읽기 화면·모바일·오프라인·PDF, 프래그먼트, 최신 덱 실습, 판서 재생·정지·완성·동작 축소·인쇄 최종 상태, 두 과정과 JavaScript 비활성 목록의 학습 순서·선수지식·이전 공유 링크, 목록 오류와 404를 확인합니다. 스크린샷과 PDF는 기본 `/tmp/presentation-theme-check/`에 저장합니다.

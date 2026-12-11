@@ -16,7 +16,7 @@ def card(item):
 
 sections = []
 for track, title, description, grid in [
-    ('novice', '비전문가 · 활용하고 확인하기', 'N1 이해 → N2 내 자료 → N3 파일 작업 → N4 결과 검토. 총 52장, 네 가지 작은 목표를 순서대로 완성합니다.', 'cards'),
+    ('novice', '비전문가 · 활용하고 확인하기', 'N1 이해 → N2 내 자료 → N3 파일 작업 → N4 결과 검토. 총 60장, 네 가지 작은 목표를 순서대로 완성합니다.', 'cards'),
     ('expert', '전문가 · 설계하고 재현하기', 'E0–E2 공통 기초·설계·검증(32장) 뒤 E3 SW(12장) 또는 E4 EDA(14장)를 선택하세요. E5 운영(12장)은 선택 심화이며, EDA에 SW 실습 이수가 필요하지 않습니다.', 'expert-cards'),
 ]:
     sections.append(f'<section id="{track}" class="course-track" aria-labelledby="{track}-heading"><h2 id="{track}-heading">{title}</h2><p class="learning-intro">{description}</p><ol class="cards" id="{grid}" aria-label="{title}" data-chalk-group="sequence">'+''.join(card(d) for d in manifest if d['track'] == track)+'</ol></section>')

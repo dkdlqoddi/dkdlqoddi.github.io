@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000';
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'slides.json')));
 const previous = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/previous-slide-ids.json')));
-const handouts = ['slides/notebooklm-examples/practice.html', 'slides/agent-tools-antigravity/preparation.html',
+const handouts = ['slides/llm-agent-basics/practice.html', 'slides/llm-agent-basics/cafe-demo.html', 'slides/notebooklm-examples/practice.html', 'slides/agent-tools-antigravity/preparation.html',
   'slides/agent-tools-antigravity/practice-result.html', 'slides/ai-agent-skills-philosophy/reference.html',
   'slides/shared/labs/sw.html', 'slides/shared/labs/eda.html'];
 
@@ -100,6 +100,6 @@ const handouts = ['slides/notebooklm-examples/practice.html', 'slides/agent-tool
     assert(info.animations > 500);
     assert.equal(await page.locator('#player a').getAttribute('href'), pinned.currentCourse);
     assert.deepEqual(errors, []);
-    console.log(`PASS curriculum: ${checked} routes, ${targets.size} local targets, two static tracks, six mobile/no-JS handouts, 122 no-JS slides, pinned 22-scene video.`);
+    console.log(`PASS curriculum: ${checked} routes, ${targets.size} local targets, two static tracks, ${handouts.length} mobile/no-JS handouts, ${manifest.reduce((sum, item) => sum + item.slideCount, 0)} no-JS slides, pinned 22-scene video.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

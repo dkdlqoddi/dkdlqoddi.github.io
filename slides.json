@@ -2,19 +2,19 @@
   {
     "title": "LLM과 Agent 이해하기",
     "date": "2026-10-07",
-    "updated": "2026-10-12",
-    "description": "같은 매출 자료로 웹 질문·Agent 질문·파일 명령을 비교합니다.",
+    "updated": "2026-12-11",
+    "description": "상점 메뉴로 API·MCP와 모델·에이전트를 이해하고, 가입 없이 직접 호출합니다.",
     "dir": "llm-agent-basics",
     "module": "N1",
     "track": "novice",
     "path": "core",
     "stage": "기초",
     "audience": "AI를 처음 활용하는 분",
-    "prerequisites": "브라우저 사용 · AI 경험 불필요",
+    "prerequisites": "브라우저 사용 · 계정 없이 실습 · 공개 호출은 인터넷 필요",
     "next": [
       "notebooklm-examples"
     ],
-    "slideCount": 14,
+    "slideCount": 22,
     "pdf": "llm-agent-basics.pdf"
   },
   {
@@ -72,7 +72,7 @@
   {
     "title": "모델·Agent·실행 환경의 경계",
     "date": "2026-10-12",
-    "updated": "2026-10-12",
+    "updated": "2026-12-11",
     "description": "모델 추론·도구 실행·문맥·데이터 이동을 단계별 도식으로 구분합니다.",
     "dir": "agent-engineering-basics",
     "module": "E0",

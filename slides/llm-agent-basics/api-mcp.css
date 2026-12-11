@@ -1,0 +1,32 @@
+/* Only the API/MCP additions; other lessons retain their existing geometry. */
+.basics-deck .reveal .api-mcp-slide h2 { font-size: 49px; }
+.basics-deck .reveal .api-mcp-slide .board-intro { font-size: 25px; }
+.basics-deck .reveal .api-mcp-slide .board-card h3 { font-size: 31px; }
+.basics-deck .reveal .api-mcp-slide .board-card p { font-size: 27px; line-height: 1.5; }
+.basics-deck .reveal .api-mcp-slide .board-takeaway { font-size: 27px; margin-top: 22px; padding-top: 16px; }
+.basics-deck .reveal .api-mcp-slide .lesson-table { font-size: 26px; }
+.basics-deck .reveal .api-mcp-slide .lesson-table th,
+.basics-deck .reveal .api-mcp-slide .lesson-table td { padding: 15px 13px !important; }
+.basics-deck .reveal .api-mcp-slide .product-table { font-size: 24px; }
+.api-mcp-slide .product-table th[scope="row"] { color: var(--chalk-blue); font-weight: 650; }
+.api-mcp-slide code { font-size: .88em; overflow-wrap: anywhere; }
+.basics-deck .reveal .api-mcp-slide .lesson-code { font-size: 23px !important; padding: 16px !important; }
+.api-mcp-slide .lesson-code code { padding: 0; max-height: none; background: transparent; }
+.api-mcp-slide .api-flow-arrow { color: var(--chalk-yellow); text-align: center; font-size: 42px; }
+.api-mcp-slide .flow-node { min-width: 0; }
+.api-mcp-slide .flow-node strong { font-size: 32px; }
+.api-mcp-slide .flow-node > span:last-child { font-size: 23px; }
+@media screen and (max-width: 1000px) {
+  .reading .api-mcp-slide .api-flow-arrow { transform: rotate(90deg); }
+}
+@media screen and (max-width: 760px) {
+  .reading.basics-deck .reveal .api-mcp-slide h2 { font-size: 37px; }
+  .reading.basics-deck .reveal .api-mcp-slide .lesson-table,
+  .reading.basics-deck .reveal .api-mcp-slide .product-table { font-size: 18px; }
+  .reading.basics-deck .reveal .api-mcp-slide .lesson-table th,
+  .reading.basics-deck .reveal .api-mcp-slide .lesson-table td { padding: 12px 6px !important; overflow-wrap: anywhere; }
+  .reading.basics-deck .reveal .api-mcp-slide .board-takeaway { font-size: 24px; }
+}
+@media print {
+  .basics-deck .reveal .api-mcp-slide h2 { font-size: 49px !important; }
+}

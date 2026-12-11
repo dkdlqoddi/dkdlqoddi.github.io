@@ -9,6 +9,7 @@ The site is plain static HTML/CSS/JS, with no build step.
 - Preview: `python3 -m http.server 8000`.
 - Chalk lifecycle and shared-link regression: `NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_chalk.cjs`.
 - Static contracts: `python3 scripts/verify_deck.py`.
+- Browser API/MCP exercises (stubbed success/failure, optional `LIVE_PUBLIC=1`): `NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_api_mcp.cjs`.
 - Lab outcomes and MCP/API boundaries: `python3 scripts/verify_course_labs.py`.
 - Regenerate the no-JS course lists: `python3 scripts/build_course_catalog.py`.
 - Course/legacy-link browser regression: `NODE_PATH=/tmp/presentation-check/node_modules node scripts/verify_curriculum.cjs`.
@@ -18,7 +19,7 @@ The site is plain static HTML/CSS/JS, with no build step.
 
 ## Architecture
 
-- `slides.json` defines 10 modules / 122 slides: novice N1–N4 (52), expert E0–E5 (70 including both elective paths). Metadata includes `title`, `date`, `updated`, `description`, `dir`, `stage`, `audience`, `track`, `module`, `path`, `prerequisites`, `next`, `pdf`, `slideCount`. `prerequisites` is human-readable text; `next` is an array of deck slugs. E0–E2 are common; E3 SW / E4 EDA are alternatives; E5 is optional operations.
+- `slides.json` defines 10 modules / 130 slides: novice N1–N4 (60), expert E0–E5 (70 including both elective paths). Metadata includes `title`, `date`, `updated`, `description`, `dir`, `stage`, `audience`, `track`, `module`, `path`, `prerequisites`, `next`, `pdf`, `slideCount`. `prerequisites` is human-readable text; `next` is an array of deck slugs. E0–E2 are common; E3 SW / E4 EDA are alternatives; E5 is optional operations.
 - `main.js` enhances the two static course lists in manifest order. `scripts/build_course_catalog.py` regenerates those lists inside the course markers in `index.html`. Preserve static cards on failed or empty fetch. Published slugs and existing PDF filenames are stable.
 - `assets/theme.css` and `assets/template.js` provide the base tokens and header. Presentations and the archive opt into `assets/chalk-theme.css`: dark green board, colored chalk, local Pretendard headings and body text. `assets/chalk-motion.js` owns finite writing/replay/pause/finish. Opt components into nested reveals with `data-chalk-group`; use `data-chalk="fade"` for icons and illustrations. Keep Reveal fragments and auto-animate diagrams outside this animation. Resume and existing video retain their original theme.
 - `index.html`, `styles.css`, `main.js` implement the archive. The archive retains the decorative orbital illustration; chalk-motion.js animates its text, card details, icons and decorative components without continuous rotation. Do not reintroduce global wheel/touch interception or a continuous WebGL loop.
@@ -27,6 +28,7 @@ The site is plain static HTML/CSS/JS, with no build step.
 - CSS order: Reveal `white.css`, `assets/theme.css`, `deck-base.css`, optional `legacy-deck.css`, then deck-specific styles, cartoon/jelly layouts then chalk-theme.css and optional lesson-layout.css (layout only). JS order: Reveal, `assets/template.js`, `deck-template.js`, then exercises and chalk-motion.js. Do not separately call `Reveal.initialize()` in a deck.
 - Every deck starts with `body.reading` for no-JS fallback and uses `main#course.reveal > .slides > section`. Optional section `id`, `data-title`, and `data-chapter` customize stable links and contents; defaults are generated. Old numeric hashes resolve through `body[data-previous-order]`; removed IDs use section `data-previous-ids`. Map both to current semantic IDs and test initial navigation and same-document hash changes.
 - `slides/sample/` is the 8-slide copy-me template and authoring guide. Keep it out of `slides.json`.
+- `slides/llm-agent-basics/practice.html` provides a labeled offline café simulation and opt-in, keyless GitHub REST/DeepWiki MCP calls. No remote calls run on load. `cafe-demo.html` works as a downloaded single file with inline style/script fallbacks. WebLLM is an external optional activity requiring model downloads and WebGPU.
 - `slides/shared/labs/` contains Python stdlib mock HTTP/Agent/MCP labs, fictional fixtures, Skill example and portable ZIP. Basic exercises make no external model calls. `opencode_client.py` is an opt-in real connector and must be identified as such. Validate failures, version/evidence mismatches and bounded execution, not just successful output.
 - The existing video is pinned to its original 22 scenes in `video/agent-tools-antigravity/source-slides.json`; current N3 has 14 slides. Do not derive the old video scene count from the revised deck.
 - `slides/shared/code-copy.css` and `code-copy.js` add code copy buttons. The course's exercise copy button additionally supports selecting text when opened with `file://`.

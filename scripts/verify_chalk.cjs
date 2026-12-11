@@ -31,6 +31,8 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.evaluate(() => document.fonts.ready);
     await page.locator('[data-chalk-replay]').click();
     await page.locator('[data-chalk-pause]').click();
+    // Web Animations pause is pending until its ready promise settles.
+    await page.evaluate(() => Promise.all(Reveal.getCurrentSlide().getAnimations({ subtree: true }).map(animation => animation.ready)));
     const components = await page.evaluate(() => {
       const board = Reveal.getCurrentSlide();
       const active = board.getAnimations({ subtree: true });
@@ -90,7 +92,8 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.goto(`${base}/slides/llm-agent-basics/#/agent-tools`);
     await page.waitForFunction(() => Reveal.isReady() && window.ChalkMotion);
     await page.locator('[data-chalk-replay]').click();
-    assert(await page.locator('#agent-tools .board-card').evaluateAll(icons => icons.every(icon => icon.getAnimations().length === 1)), 'Product cards animate individually');
+    assert.equal(await page.locator('#agent-tools .product-table tbody tr').count(), 4, 'Four requested products remain visible');
+    assert(await page.locator('#agent-tools .product-table tbody tr').evaluateAll(rows => rows.every(row => row.getAnimations().length === 1)), 'Product comparison rows animate individually');
     await page.goto(`${base}/slides/sample/#/5`);
     await page.waitForFunction(() => Reveal.isReady() && window.ChalkMotion);
     await page.locator('[data-chalk-replay]').click();
